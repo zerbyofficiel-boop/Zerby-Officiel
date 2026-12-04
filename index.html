@@ -1,4 +1,116 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERBY ONE OFFICIEL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;padding-bottom:90px}
+.header{text-align:center;padding:20px 15px;background:linear-gradient(180deg,#1a1a00,#000)}
+.header img{width:150px;height:150px;border-radius:50%;border:3px solid #FFD700;object-fit:cover}
+.header h1{color:#FFD700;margin-top:10px;font-size:26px}
+.header p{color:#ccc;font-size:14px;margin-top:5px}
+.page{display:none;padding:15px}
+.page.active{display:block}
+.card{background:#111;border:1px solid #333;border-radius:15px;padding:15px;margin-bottom:15px}
+.card h3{color:#FFD700;margin-bottom:8px}
+.card p{color:#ddd;font-size:14px;line-height:1.5}
+.btn{display:block;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer}
+.btn-green{background:#25D366;color:#fff}
+.btn-gold{background:#FFD700;color:#000}
+.btn-red{background:#FF0000;color:#fff}
+.btn-dark{background:#222;color:#fff}
+audio{width:100%;margin-top:10px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin-top:10px}
+textarea{min-height:120px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:2px solid #FFD700;overflow-x:auto}
+.bottom button{flex:1;background:none;border:none;color:#fff;padding:10px 2px;font-size:11px;min-width:55px}
+.bottom button.active{color:#FFD700;font-weight:bold}
+.video-box{width:100%;border-radius:12px;margin-top:10px}
+.key{flex:1;padding:30px 0;background:#fff;color:#000;border-radius:8px;font-weight:bold;border:none;font-size:12px}
+.key-gold{background:#FFD700}
+</style>
+</head>
+<body>
+
+<div class="header">
+<img src="file_000000006a4071f5a3a8e4a8573c85aa.png">
+<h1>ZERBY ONE 🎶</h1>
+<p>Artiste Officiel | Garango - Burkina Faso 🇧🇫</p>
+<a class="btn btn-green" href="https://wa.me/22665820516">💬 WhatsApp : 65 82 05 16</a>
+<a class="btn btn-gold" href="tel:+22665820516">📞 Appeler : 65 82 05 16</a>
+</div>
+
+<!-- ACCUEIL -->
+<div id="p-accueil" class="page active">
+<div class="card"><h3>🔥 Bienvenue</h3><p>Bienvenue dans l'application officielle de <b>ZERBY ONE</b>. Écoute mes sons, regarde mes clips, joue au Quiz et au Piano !</p></div>
+<div class="card"><h3>📢 Nouvelle Annonce</h3><p>🎤 Nouveau son bientôt disponible ! Reste connecté, ça arrive fort ! 🔥</p></div>
+<div class="card"><h3>🎵 Son du moment</h3><audio controls><source src="beat.mp3" type="audio/mpeg"></audio></div>
+</div>
+
+<!-- SONS -->
+<div id="p-sons" class="page">
+<div class="card"><h3>🎵 Son 1 - Mon Beat</h3><audio controls><source src="beat.mp3" type="audio/mpeg"></audio></div>
+<div class="card"><h3>🎵 Son 2 - À venir</h3><audio controls></audio></div>
+<div class="card"><h3>🎵 Son 3 - À venir</h3><audio controls></audio></div>
+</div>
+
+<!-- CLIPS -->
+<div id="p-clips" class="page">
+<div class="card"><h3>🎬 Mon Clip</h3><video class="video-box" controls><source src="clip.mp4" type="video/mp4"></video><p style="margin-top:10px;font-size:12px;color:#aaa">Mets clip.mp4 sur GitHub pour l'afficher.</p></div>
+<div class="card"><h3>📱 TikTok / YouTube</h3><a class="btn btn-red" href="https://youtube.com">▶️ YouTube</a><a class="btn" style="background:#fff;color:#000" href="https://tiktok.com">🎵 TikTok</a></div>
+</div>
+
+<!-- ANNONCES -->
+<div id="p-annonces" class="page">
+<div class="card"><h3>📢 Je prépare un nouveau son !</h3><video class="video-box" controls><source src="annonce.mp4" type="video/mp4"></video><p style="margin-top:10px">Salut la famille ! Nouveau son en préparation... Restez branchés ! 🔥</p></div>
+<div class="card"><h3>📅 Prochainement</h3><p>🎤 Nouveau clip<br>🎵 Nouvel EP<br>📍 Concert à Garango</p></div>
+</div>
+
+<!-- NOTES -->
+<div id="p-notes" class="page">
+<div class="card"><h3>📝 Mon Bloc-Notes</h3><p>Écris tes paroles et tes idées ici, ça reste enregistré !</p>
+<input id="titre" placeholder="Titre : ex: Nouvelle chanson...">
+<textarea id="texte" placeholder="Écris tes paroles ici..."></textarea>
+<button class="btn btn-gold" onclick="sauver()">💾 Sauvegarder</button>
+<p id="msg" style="color:#25D366;margin-top:10px"></p></div>
+<div class="card"><h3>📂 Mes notes sauvegardées</h3><p id="liste">Aucune note pour le moment.</p></div>
+</div>
+
+<!-- KEYS -->
+<div id="p-keys" class="page">
+<div class="card"><h3>🎹 Mon Petit Piano - ZERBY ONE</h3><p>Appuie sur les touches pour jouer !</p>
+<div style="display:flex;gap:5px;margin-top:15px">
+<button class="key" onclick="play(261)">DO</button>
+<button class="key" onclick="play(293)">RE</button>
+<button class="key" onclick="play(329)">MI</button>
+<button class="key" onclick="play(349)">FA</button>
+<button class="key" onclick="play(392)">SOL</button>
+<button class="key" onclick="play(440)">LA</button>
+<button class="key" onclick="play(493)">SI</button>
+<button class="key key-gold" onclick="play(523)">DO</button>
+</div><p style="margin-top:15px">🎤 Entraîne-toi et crée tes mélodies !</p></div>
+</div>
+
+<!-- QUIZ -->
+<div id="p-quiz" class="page">
+<div class="card"><h3>🎮 QUIZ ZERBY ONE - 5 Questions</h3>
+<p id="q-num" style="color:#FFD700">Question 1 / 5</p>
+<p id="question" style="font-size:18px;margin:10px 0;font-weight:bold"></p>
+<div id="choix"></div>
+<p id="resultat" style="margin-top:10px"></p>
+<p id="score" style="margin-top:10px;color:#FFD700;font-weight:bold">Score : 0 / 5</p>
+<button id="btn-next" class="btn btn-gold" onclick="suivant()" style="display:none">Question suivante ➡️</button>
+<button id="btn-restart" class="btn btn-green" onclick="startQuiz()" style="display:none">🔄 Rejouer</button>
+</div>
+<div class="card"><h3>🏆 Si tu as 5/5</h3><p>Tu es un VRAI fan de ZERBY ONE !</p><a class="btn btn-green" href="https://wa.me/22665820516">📤 Envoyer mon score sur WhatsApp</a></div>
+</div>
+
+<div class="bottom">
+<button class="active" onclick="show('p-accueil',this)">🏠<br>Accueil</button>
+<button onclick="show('p-sons',this)">🎵
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
