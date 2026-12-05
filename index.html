@@ -33,7 +33,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 .flute{flex:1;padding:35px 0;background:#fff;color:#000;border:3px solid #FFD700;border-radius:50px 50px 10px 10px;font-weight:bold;font-size:16px}
 .drum{flex:1;padding:28px 5px;border-radius:50%;border:none;font-weight:bold;font-size:14px;color:#fff}
 .drum:active{transform:scale(0.9)}
-.recu{background:#fff;border:2px dashed #000;padding:15px;border-radius:10px;margin-top:12px;text-align:center}
+.badge{display:inline-block;background:#FF0000;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -53,7 +53,6 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <div class="menu">
 <button class="on" onclick="show('accueil',this)">🏠 Accueil</button>
 <button onclick="show('sons',this)">🎵 Sons</button>
-<button onclick="show('boutique',this)">💰 Boutique</button>
 <button onclick="show('clips',this)">🎬 Clips</button>
 <button onclick="show('keys',this)">🎹 Keys</button>
 <button onclick="show('flute',this)">🪈 Flûte</button>
@@ -63,48 +62,31 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 </div>
 
 <div id="accueil" class="page on">
-<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Piano, Flûte, Batterie, Quiz, Boutique, tout est là !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
-<div class="card" style="border:3px solid #FF6600"><h3>💰 ACHETE MES SONS</h3><p>Son 1 : <b>500 FCFA</b> seulement !<br>Tu paies, tu cliques J'AI PAYÉ, le reçu sort !</p><button class="btn orange" onclick="show('boutique',null)">💰 ALLER À LA BOUTIQUE</button></div>
-<div class="card"><h3>🎵 Écoute Gratuit</h3><audio controls><source src="beat.mp3"></audio></div>
+<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Écoute un morceau de mes sons, regarde un morceau de mes clips, joue au Piano, Flûte, Batterie !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+<div class="card"><span class="badge">🎬 NOUVEAU</span><h3>Regarde mes Clips - Extrait</h3><p>Tu vois une partie de mes vidéos !</p><video controls preload="metadata"><source src="clip1.mp4"></video><button class="btn red" onclick="show('clips',null)">🎬 VOIR TOUS LES CLIPS</button></div>
+<div class="card"><span class="badge">🎵 NOUVEAU</span><h3>Écoute mes Sons - Extrait</h3><p>Tu écoutes une partie de mes sons !</p><audio controls><source src="son1.mp3"></audio><button class="btn gold" onclick="show('sons',null)">🎵 ÉCOUTER TOUS LES SONS</button></div>
 </div>
 
-<div id="boutique" class="page">
-<div class="card" style="border:3px solid #FF6600"><h3>💰 Boutique ZERBY ONE</h3><p>Tu paies, tu cliques, le reçu sort automatique ! 🇧🇫</p></div>
-<div class="card"><h3>🎵 Son 1 - ZERBY ONE</h3>
-<p style="font-size:24px;font-weight:bold;text-align:center;margin:10px 0;color:#FF6600">500 FCFA</p>
-<p><b>ÉTAPE 1 : Mets ton nom</b></p>
-<input id="nom-acheteur" placeholder="Ton nom... Ex: Moussa">
-<input id="tel-acheteur" placeholder="Ton numéro... Ex: 70 00 00 00">
-<p style="margin-top:10px"><b>ÉTAPE 2 : Paie</b><br>Orange Money / Moov Money au :<br><b style="font-size:20px">📱 65 82 05 16</b><br>Nom : ZERBY ONE</p>
-<p style="margin-top:10px"><b>ÉTAPE 3 : Clique</b></p>
-<button class="btn orange" onclick="payer('Orange Money')">🟠 J'AI PAYÉ AVEC ORANGE MONEY</button>
-<button class="btn blue" onclick="payer('Moov Money')">🔵 J'AI PAYÉ AVEC MOOV MONEY</button>
-
-<div id="recu-box" style="display:none" class="recu">
-<h3>🧾 REÇU - ZERBY ONE</h3>
-<p>---------------------------</p>
-<p id="recu-num">N° Reçu : </p>
-<p id="recu-date">Date : </p>
-<p id="recu-nom">Nom : </p>
-<p id="recu-tel">Téléphone : </p>
-<p id="recu-methode">Paiement : </p>
-<p>Produit : Son 1 - ZERBY ONE</p>
-<p><b>Montant : 500 FCFA</b></p>
-<p>Statut : ✅ PAYÉ</p>
-<p>---------------------------</p>
-<p>Merci pour ton soutien ! ❤️<br>Tougan - Burkina Faso 🇧🇫</p>
-<button class="btn green" onclick="envoyerRecuWhatsApp()">📤 ENVOYER CE REÇU SUR WHATSAPP</button>
-</div>
-</div>
-<div class="card"><h3>❓ Comment ça marche ?</h3><p>1. Tu mets ton nom<br>2. Tu paies 500F au <b>65 82 05 16</b><br>3. Tu cliques sur J'AI PAYÉ<br>4. Le reçu sort tout seul<br>5. Tu envoies le reçu sur WhatsApp<br>6. ZERBY ONE t'envoie le son complet !</p></div>
+<!-- SONS - EXTRAITS -->
+<div id="sons" class="page">
+<div class="card"><span class="badge">🎵 EXTRAIT - 30 SEC</span><h3>Son 1 - ZERBY ONE</h3><p>Écoute un morceau ! Le son complet bientôt !</p><audio controls><source src="son1.mp3"></audio><a class="btn green" href="https://wa.me/22665820516?text=Salut ZERBY ONE, j'ai écouté l'extrait du Son 1, je veux le complet !">💬 Demander le son complet</a></div>
+<div class="card"><span class="badge">🎵 EXTRAIT - 30 SEC</span><h3>Son 2 - ZERBY ONE</h3><p>Écoute un morceau !</p><audio controls><source src="son2.mp3"></audio></div>
+<div class="card"><span class="badge">🎵 EXTRAIT - 30 SEC</span><h3>Son 3 - ZERBY ONE</h3><p>Écoute un morceau !</p><audio controls><source src="son3.mp3"></audio></div>
+<div class="card"><h3>🎵 Tu veux le son complet ?</h3><p>Écris-moi sur WhatsApp, je t'envoie !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
 </div>
 
-<div id="sons" class="page"><div class="card"><h3>🎵 Son 1 - Extrait Gratuit</h3><audio controls><source src="beat.mp3"></audio><button class="btn orange" onclick="show('boutique',null)">💰 Acheter - 500F + Reçu auto</button></div></div>
-<div id="clips" class="page"><div class="card"><h3>🎬 Mon Clip</h3><video controls><source src="clip.mp4"></video></div></div>
+<!-- CLIPS - EXTRAITS VIDEO -->
+<div id="clips" class="page">
+<div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 1 - ZERBY ONE</h3><p>Regarde un morceau de mon clip ! 🔥</p><video controls preload="metadata"><source src="clip1.mp4"></video><a class="btn green" href="https://wa.me/22665820516?text=Salut ZERBY ONE, j'ai vu ton Clip 1, je veux voir tout le clip !">💬 Demander le clip complet</a></div>
+<div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 2 - ZERBY ONE</h3><p>Regarde un morceau !</p><video controls preload="metadata"><source src="clip2.mp4"></video></div>
+<div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 3 - ZERBY ONE</h3><p>Regarde un morceau !</p><video controls preload="metadata"><source src="clip3.mp4"></video></div>
+<div class="card"><h3>🎬 Tu veux le clip complet ?</h3><p>Écris-moi sur WhatsApp !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+</div>
+
 <div id="keys" class="page"><div class="card"><h3>🎹 Piano</h3><div style="display:flex;gap:5px;margin-top:10px"><button class="key" onclick="play(261)">DO</button><button class="key" onclick="play(293)">RE</button><button class="key" onclick="play(329)">MI</button><button class="key" onclick="play(349)">FA</button><button class="key" onclick="play(392)">SOL</button><button class="key" onclick="play(440)">LA</button><button class="key" onclick="play(493)">SI</button><button class="key" onclick="play(523)">DO</button></div></div></div>
 
 <div id="flute" class="page">
-<div class="card"><h3>🪈 Flûte</h3><p>Appuie comme si tu souffles ! 🎶</p>
+<div class="card"><h3>🪈 Flûte de ZERBY ONE</h3><p>Appuie comme si tu souffles dans la flûte ! 🎶</p>
 <div style="display:flex;gap:6px;margin-top:12px"><button class="flute" onclick="flutePlay(261)">DO</button><button class="flute" onclick="flutePlay(293)">RE</button><button class="flute" onclick="flutePlay(329)">MI</button><button class="flute" onclick="flutePlay(349)">FA</button></div>
 <div style="display:flex;gap:6px;margin-top:8px"><button class="flute" onclick="flutePlay(392)">SOL</button><button class="flute" onclick="flutePlay(440)">LA</button><button class="flute" onclick="flutePlay(493)">SI</button><button class="flute" style="background:#FFD700" onclick="flutePlay(523)">DO+</button></div>
 <button class="btn gold" onclick="melodie()">▶️ Jouer une mélodie auto 🎶</button>
@@ -112,7 +94,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 </div>
 
 <div id="batterie" class="page">
-<div class="card"><h3>🥁 Batterie</h3><p>Appuie sur les tambours ! 🔥</p>
+<div class="card"><h3>🥁 Batterie de ZERBY ONE</h3><p>Appuie sur les tambours ! Fais ton propre beat ! 🔥</p>
 <div style="display:flex;gap:10px;margin-top:15px">
 <button class="drum" style="background:#FF0000" onclick="drum('kick')">🥁<br>GROS<br>BOUM</button>
 <button class="drum" style="background:#FFD700;color:#000" onclick="drum('snare')">🥁<br>CAISSE<br>PAH !</button>
@@ -124,21 +106,21 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <button class="drum" style="background:#9900FF" onclick="drum('clap')">👏<br>CLAP<br>CLAP !</button>
 </div>
 <button class="btn gold" onclick="rythmeAuto()">▶️ Jouer un rythme auto 🥁</button>
-<button class="btn red" onclick="stopRythme()">⏹️ Arrêter</button>
+<button class="btn red" onclick="stopRythme()">⏹️ Arrêter le rythme</button>
 <p id="drum-msg" style="text-align:center;font-weight:bold;margin-top:10px"></p>
 </div>
 </div>
 
 <div id="quiz" class="page"><div class="card"><h3>🎮 Quiz</h3><p id="q-num">Question 1 / 5</p><p id="question" style="font-weight:bold;margin:10px 0"></p><div id="choix"></div><p id="resultat"></p><p id="score" style="font-weight:bold">Score : 0 / 5</p><button id="btn-next" class="btn gold" onclick="suivant()" style="display:none">Suivant ➡️</button><button id="btn-restart" class="btn green" onclick="startQuiz()" style="display:none">🔄 Rejouer</button></div></div>
-<div id="fans" class="page"><div class="card"><h3>❤️ Message</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer</button></div></div>
+<div id="fans" class="page"><div class="card"><h3>❤️ Message</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer</button></div><div class="card"><h3>⭐ Top Fans</h3><p>🏆 Fan N°1 : Celui qui a 5/5 au Quiz !<br>❤️ Merci à toute la famille de Tougan !</p></div></div>
 
 <div class="bottom">
 <button class="on" onclick="show('accueil',this)">🏠<br>Accueil</button>
-<button onclick="show('boutique',this)">💰<br>Boutique</button>
+<button onclick="show('sons',this)">🎵<br>Sons</button>
+<button onclick="show('clips',this)">🎬<br>Clips</button>
 <button onclick="show('flute',this)">🪈<br>Flûte</button>
 <button onclick="show('batterie',this)">🥁<br>Batterie</button>
 <button onclick="show('quiz',this)">🎮<br>Quiz</button>
-<button onclick="show('fans',this)">❤️<br>Fans</button>
 </div>
 
 <script>
@@ -161,26 +143,6 @@ if(type=='clap'){for(let k=0;k<3;k++){let tt=t+k*0.03;let len=a.sampleRate*0.05;
 let rythmeTimer=null;
 function rythmeAuto(){stopRythme();let i=0;document.getElementById('drum-msg').innerText='🔥 Rythme en cours...';rythmeTimer=setInterval(()=>{let p=i%4;if(p==0||p==2)drum('kick');if(p==1||p==3)drum('snare');drum('hihat');i++;},300);}
 function stopRythme(){if(rythmeTimer){clearInterval(rythmeTimer);rythmeTimer=null;document.getElementById('drum-msg').innerText='⏹️ Rythme arrêté';}}
-let recuData={};
-function payer(methode){
-let nom=document.getElementById('nom-acheteur').value||'Sans nom';
-let tel=document.getElementById('tel-acheteur').value||'Non donné';
-let num='ZERBY-'+Math.floor(1000+Math.random()*9000);
-let date=new Date().toLocaleString('fr-FR');
-recuData={num:num,date:date,nom:nom,tel:tel,methode:methode};
-document.getElementById('recu-num').innerText='N° Reçu : '+num;
-document.getElementById('recu-date').innerText='Date : '+date;
-document.getElementById('recu-nom').innerText='Nom : '+nom;
-document.getElementById('recu-tel').innerText='Téléphone : '+tel;
-document.getElementById('recu-methode').innerText='Paiement : '+methode;
-document.getElementById('recu-box').style.display='block';
-document.getElementById('recu-box').scrollIntoView({behavior:'smooth'});
-alert('✅ Reçu créé ! Descends pour voir ton reçu !');
-}
-function envoyerRecuWhatsApp(){
-let msg='🧾 REÇU - ZERBY ONE\n------------------------\nN° Reçu : '+recuData.num+'\nDate : '+recuData.date+'\nNom : '+recuData.nom+'\nTéléphone : '+recuData.tel+'\nPaiement : '+recuData.methode+'\nProduit : Son 1 - ZERBY ONE\nMontant : 500 FCFA\nStatut : PAYÉ ✅\n------------------------\nSalut ZERBY ONE, j\'ai payé ! Envoie-moi le son complet svp 🙏';
-window.open('https://wa.me/22665820516?text='+encodeURIComponent(msg));
-}
 function sendFan(){let n=document.getElementById('fan-nom').value;let m=document.getElementById('fan-msg').value;if(!m){alert('Écris ton message');return;}window.open('https://wa.me/22665820516?text='+encodeURIComponent('Salut ZERBY ONE, je suis '+n+' : '+m));}
 let quiz=[{q:"ZERBY ONE vient de quelle ville ?",r:["Tougan","Ouagadougou","Bobo"],b:0},{q:"De quel pays ?",r:["Mali","Burkina Faso","Côte d'Ivoire"],b:1},{q:"Nom d'artiste ?",r:["ZERBY TWO","ZERBY ONE","ZEBRA"],b:1},{q:"Numéro WhatsApp ?",r:["65 82 05 16","70 00 00 00","60 00 00 00"],b:0},{q:"Couleurs de l'appli ?",r:["Rouge Bleu","Noir et Or","Vert Blanc"],b:1}];
 let qi=0,sc=0;
@@ -191,4 +153,4 @@ function suivant(){qi++;if(qi<5)showQ();else{document.getElementById('question')
 startQuiz();
 </script>
 </body>
-                                                                                                                                                                                                                                  </html>
+                                                    </html>
