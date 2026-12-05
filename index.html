@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZERBY ONE - Studio</title>
+<title>ZERBY ONE - App Officielle</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <style>
@@ -11,7 +11,7 @@
 body{background:#111;color:#fff;padding-bottom:95px}
 .top{background:#000;padding:15px;text-align:center;border-bottom:3px solid #FFD700;position:relative}
 .top img{width:90px;height:90px;border-radius:50%;border:3px solid #FFD700;object-fit:cover}
-.top h1{font-size:24px;color:#FFD700}.top p{font-size:12px;color:#fff}
+.top h1{font-size:24px;color:#FFD700}.top p{font-size:12px}
 .top-actions{position:absolute;top:10px;right:10px;display:flex;gap:6px}.top-actions button{border:none;background:#FFD700;color:#000;width:36px;height:36px;border-radius:50%;font-size:16px}
 .menu{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#222}
 .menu button{white-space:nowrap;background:#333;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold}
@@ -30,14 +30,12 @@ input[type=range]{padding:0}
 .paroles{white-space:pre-line;line-height:1.8;text-align:center;font-weight:bold;font-size:15px}
 .install{background:#25D366;color:#fff;padding:12px;border-radius:10px;text-align:center;margin:12px;font-weight:bold;display:none;cursor:pointer}
 .like-btn{border:none;background:#444;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:10px}.like-btn.liked{background:#FF2E8A}
-/* ===== STUDIO FL ===== */
 .studio-top{background:#000;border:2px solid #FFD700;border-radius:15px;padding:12px;text-align:center}
-.transport{display:flex;gap:8px;margin-top:10px}.transport button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.transport{display:flex;gap:8px;margin-top:10px}.transport button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:15px}
 .step-row{display:flex;align-items:center;gap:4px;margin-top:8px}
 .step-label{width:70px;font-size:11px;font-weight:bold;text-align:right}
 .step-grid{display:flex;gap:3px;flex:1}
 .step{flex:1;height:38px;border:none;border-radius:6px;background:#333;cursor:pointer}
-.step:nth-child(4n){margin-right:6px}
 .step.on-kick{background:#FF0000}.step.on-snare{background:#FFD700}.step.on-hihat{background:#25D366}.step.on-tom{background:#007BFF}
 .step.playing{box-shadow:0 0 0 2px #fff;transform:scale(1.1)}
 .piano-row{display:flex;gap:4px;margin-top:10px}
@@ -45,7 +43,6 @@ input[type=range]{padding:0}
 .piano-key.black{background:#000;color:#FFD700;padding:18px 0}
 .knob-box{display:flex;gap:10px;margin-top:12px}.knob-box div{flex:1;background:#333;border-radius:12px;padding:10px;text-align:center}
 .knob-box label{font-size:11px;display:block;margin-bottom:6px}
-.knob-box input{margin:0}
 .pad-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
 .pad{padding:20px 5px;border:none;border-radius:12px;font-weight:bold;color:#fff;font-size:13px}
 .pad:active{transform:scale(0.92)}
@@ -64,7 +61,7 @@ input[type=range]{padding:0}
 <div class="top-actions"><button onclick="toggleNuit()">🌙</button><button onclick="partagerApp()">↗️</button></div>
 <img src="file_000000006a4071f5a3a8e4a8573c85aa.png" onerror="this.src='https://via.placeholder.com/150'">
 <h1>ZERBY ONE 🎶</h1>
-<p>⭐ APP OFFICIELLE - STUDIO ⭐<br>Tougan - Burkina Faso 🇧🇫</p>
+<p>⭐ APP OFFICIELLE - STUDIO ⭐<br>Tougan - Burkina Faso 🇧🇫<br>✅ S'OUVRE DIRECT - PAS D'ATTENTE</p>
 </div>
 
 <div class="menu">
@@ -82,17 +79,20 @@ input[type=range]{padding:0}
 </div>
 
 <div id="accueil" class="page on">
-<div class="card"><h3>🔥 Bienvenue dans la famille ZERBY ONE !</h3><p>Maintenant tu as ton propre FL Studio ! Crée ton beat, chante dessus !</p><button class="btn gold" onclick="show('studio',null)">🎛️ OUVRIR MON STUDIO FL</button><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
-<div class="card"><span class="badge">🎛️ NOUVEAU - STUDIO</span><h3>Crée ton Beat comme un Pro !</h3><p>Step Sequencer, Piano, Basse, Mixeur, BPM, Enregistreur de voix !</p><button class="btn gold" onclick="show('studio',null)">🎛️ ENTRER DANS LE STUDIO</button></div>
-<div class="card"><h3>🎵 Son 1 - ZERBY ONE</h3><audio controls preload="none"><source src="son1.mp3"></audio></div>
-<div class="card"><h3>🎬 Clip 1 - ZERBY ONE</h3><video controls preload="none"><source src="YouCut_20260508_191648996.mp4"></video></div>
+<div class="card"><h3>🔥 Bienvenue dans la famille ZERBY ONE !</h3><p>Écoute, regarde, chante, vote, joue ! Et crée ton beat comme FL Studio !</p><button class="btn gold" onclick="show('studio',null)">🎛️ OUVRIR MON STUDIO FL</button><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+<div class="card"><span class="badge">🎛️ NOUVEAU - STUDIO FL</span><h3>Crée ton Beat comme un Pro !</h3><p>Step Sequencer, Piano, Basse, Mixeur, BPM, Enregistreur de voix !</p><button class="btn gold" onclick="show('studio',null)">🎛️ ENTRER DANS LE STUDIO</button></div>
+<div class="card"><span class="badge">🎵 NOUVEAU - SON</span><h3>Son 1 - ZERBY ONE</h3><audio controls preload="none"><source src="son1.mp3"></audio><button class="like-btn" onclick="liker(this,'son1')">❤️ J'aime - <span>0</span></button></div>
+<div class="card"><span class="badge">🎬 NOUVEAU - CLIP</span><h3>Clip 1 - ZERBY ONE</h3><video controls preload="none"><source src="YouCut_20260508_191648996.mp4"></video><button class="like-btn" onclick="liker(this,'clip1')">❤️ J'aime - <span>0</span></button></div>
+<div class="card"><span class="badge">🏆 VOTE</span><h3>Vote pour ton son préféré !</h3><button class="btn purple" onclick="show('vote',null)">🏆 VOTER MAINTENANT</button></div>
 </div>
 
-<!-- ========== STUDIO FL STYLE ========== -->
+<!-- ========== STUDIO FL ========== -->
 <div id="studio" class="page">
 <div class="card"><div class="studio-top"><h3 style="color:#FFD700">🎛️ ZERBY STUDIO - COMME FL STUDIO MOBILE</h3><p id="studio-status">⏹️ Arrêté - BPM : <b id="bpm-val">120</b> - Pas : <b id="step-val">1 / 16</b></p>
 <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><span style="font-size:12px">🐢 Lent</span><input type="range" id="bpm" min="60" max="180" value="120" oninput="changerBPM(this.value)" style="flex:1"><span style="font-size:12px">Rapide 🐰</span></div>
-<div class="transport"><button class="gold" onclick="studioPlay()">▶️ PLAY</button><button class="red" onclick="studioStop()">⏹️ STOP</button><button class="green" onclick="studioRandom()">🎲 BEAT AU HASARD</button><button class="dark" onclick="studioClear()">🗑️ EFFACER</button></div>
+<div class="transport"><button class="gold" onclick="studioPlay()">▶️ PLAY</button><button class="red" onclick="studioStop()">⏹️ STOP</button></div>
+<button class="btn green" onclick="creerBeat()" style="font-size:18px;padding:18px">🎲 CRÉER MON BEAT - CLIQUE ICI</button>
+<button class="btn dark" onclick="studioClear()">🗑️ EFFACER MON BEAT</button>
 </div></div>
 
 <div class="card"><h3>🥁 STEP SEQUENCER - 16 Pas (comme FL Studio)</h3><p style="font-size:12px">Touche les carrés pour mettre un son. PLAY et ça joue en boucle !</p>
@@ -102,47 +102,45 @@ input[type=range]{padding:0}
 <button class="btn pink" onclick="chargerBeat()">📂 CHARGER MON BEAT SAUVEGARDÉ</button>
 <p id="beat-msg" style="text-align:center;font-weight:bold;margin-top:8px;color:#FFD700"></p></div>
 
-<div class="card"><h3>🎚️ MIXEUR - Volume comme FL Studio</h3><div class="knob-box"><div><label>🥁 KICK</label><input type="range" min="0" max="100" value="90" id="vol-kick"><span id="vol-kick-v">90%</span></div><div><label>🥁 SNARE</label><input type="range" min="0" max="100" value="80" id="vol-snare"><span id="vol-snare-v">80%</span></div><div><label>✨ HI-HAT</label><input type="range" min="0" max="100" value="70" id="vol-hihat"><span id="vol-hihat-v">70%</span></div><div><label>🎹 MELODIE</label><input type="range" min="0" max="100" value="80" id="vol-mel"><span id="vol-mel-v">80%</span></div></div>
-<p style="font-size:12px;margin-top:8px">Bougez les volumes, le son change en direct !</p></div>
+<div class="card"><h3>🎚️ MIXEUR - Volume comme FL Studio</h3><div class="knob-box"><div><label>🥁 KICK</label><input type="range" min="0" max="100" value="90" id="vol-kick"><span id="vol-kick-v">90%</span></div><div><label>🥁 SNARE</label><input type="range" min="0" max="100" value="80" id="vol-snare"><span id="vol-snare-v">80%</span></div><div><label>✨ HI-HAT</label><input type="range" min="0" max="100" value="70" id="vol-hihat"><span id="vol-hihat-v">70%</span></div><div><label>🎹 MELODIE</label><input type="range" min="0" max="100" value="80" id="vol-mel"><span id="vol-mel-v">80%</span></div></div></div>
 
-<div class="card"><h3>🎹 PIANO ROLL - Joue ta mélodie</h3><div class="piano-row"><button class="piano-key" onclick="playNote(261,'sine')">DO</button><button class="piano-key" onclick="playNote(293,'sine')">RE</button><button class="piano-key" onclick="playNote(329,'sine')">MI</button><button class="piano-key" onclick="playNote(349,'sine')">FA</button><button class="piano-key" onclick="playNote(392,'sine')">SOL</button><button class="piano-key" onclick="playNote(440,'sine')">LA</button><button class="piano-key" onclick="playNote(493,'sine')">SI</button><button class="piano-key" onclick="playNote(523,'sine')">DO+</button></div>
-<button class="btn gold" onclick="melodieAuto()">▶️ Mélodie Auto ZERBY</button></div>
+<div class="card"><h3>🎹 PIANO ROLL - Joue ta mélodie</h3><div class="piano-row"><button class="piano-key" onclick="playNote(261,'sine')">DO</button><button class="piano-key" onclick="playNote(293,'sine')">RE</button><button class="piano-key" onclick="playNote(329,'sine')">MI</button><button class="piano-key" onclick="playNote(349,'sine')">FA</button><button class="piano-key" onclick="playNote(392,'sine')">SOL</button><button class="piano-key" onclick="playNote(440,'sine')">LA</button><button class="piano-key" onclick="playNote(493,'sine')">SI</button><button class="piano-key" onclick="playNote(523,'sine')">DO+</button></div><button class="btn gold" onclick="melodieAuto()">▶️ Mélodie Auto ZERBY</button></div>
 
 <div class="card"><h3>🎸 BASSE - Son grave comme FL Studio</h3><div class="piano-row"><button class="piano-key black" onclick="playNote(65,'sawtooth')">DO Grave</button><button class="piano-key black" onclick="playNote(73,'sawtooth')">RE Grave</button><button class="piano-key black" onclick="playNote(82,'sawtooth')">MI Grave</button><button class="piano-key black" onclick="playNote(87,'sawtooth')">FA Grave</button></div></div>
 
-<div class="card"><h3>🥁 DRUM PADS - MPC comme FL Studio</h3><div class="pad-grid"><button class="pad" style="background:#FF0000" onclick="drumPlay('kick')">🥁<br>KICK</button><button class="pad" style="background:#FFD700;color:#000" onclick="drumPlay('snare')">🥁<br>SNARE</button><button class="pad" style="background:#25D366" onclick="drumPlay('hihat')">✨<br>HI-HAT</button><button class="pad" style="background:#007BFF" onclick="drumPlay('tom')">🥁<br>TOM</button><button class="pad" style="background:#FF6600" onclick="drumPlay('crash')">💥<br>CRASH</button><button class="pad" style="background:#9900FF" onclick="drumPlay('clap')">👏<br>CLAP</button><button class="pad" style="background:#FF2E8A" onclick="drumPlay('kick');drumPlay('snare')">🔥<br>COMBO</button><button class="pad" style="background:#333" onclick="studioRandom()">🎲<br>HASARD</button></div></div>
+<div class="card"><h3>🥁 DRUM PADS - MPC comme FL Studio</h3><div class="pad-grid"><button class="pad" style="background:#FF0000" onclick="drumPlay('kick')">🥁<br>KICK</button><button class="pad" style="background:#FFD700;color:#000" onclick="drumPlay('snare')">🥁<br>SNARE</button><button class="pad" style="background:#25D366" onclick="drumPlay('hihat')">✨<br>HI-HAT</button><button class="pad" style="background:#007BFF" onclick="drumPlay('tom')">🥁<br>TOM</button><button class="pad" style="background:#FF6600" onclick="drumPlay('crash')">💥<br>CRASH</button><button class="pad" style="background:#9900FF" onclick="drumPlay('clap')">👏<br>CLAP</button><button class="pad" style="background:#FF2E8A" onclick="drumPlay('kick');drumPlay('snare')">🔥<br>COMBO</button><button class="pad" style="background:#333" onclick="creerBeat()">🎲<br>HASARD</button></div></div>
 
 <div class="card"><h3>🎤 ENREGISTREUR DE VOIX - Chante sur ton Beat !</h3><p>1. Lance ton beat avec PLAY<br>2. Appuie sur Enregistrer et chante !<br>3. Écoute ta voix !</p><button class="btn red" id="btn-rec" onclick="toggleRec()">🎤 ENREGISTRER MA VOIX</button><p id="rec-status" style="text-align:center;margin-top:8px">🎤 Prêt à enregistrer</p><audio id="voix-enregistree" controls style="display:none"></audio><button class="btn green" onclick="partagerBeat()" style="display:none" id="btn-partage-beat">↗️ PARTAGER MON BEAT SUR WHATSAPP</button></div>
 
-<div class="card"><h3>🎹 FLÛTE de ZERBY ONE</h3><div style="display:flex;gap:6px;margin-top:10px"><button class="btn dark" style="flex:1" onclick="playNote(261,'triangle')">DO</button><button class="btn dark" style="flex:1" onclick="playNote(293,'triangle')">RE</button><button class="btn dark" style="flex:1" onclick="playNote(329,'triangle')">MI</button><button class="btn dark" style="flex:1" onclick="playNote(349,'triangle')">FA</button></div></div>
+<div class="card"><h3>🪈 FLÛTE de ZERBY ONE</h3><div style="display:flex;gap:6px;margin-top:10px"><button class="btn dark" style="flex:1" onclick="playNote(261,'triangle')">DO</button><button class="btn dark" style="flex:1" onclick="playNote(293,'triangle')">RE</button><button class="btn dark" style="flex:1" onclick="playNote(329,'triangle')">MI</button><button class="btn dark" style="flex:1" onclick="playNote(349,'triangle')">FA</button></div></div>
 </div>
 
 <div id="sons" class="page">
-<div class="card"><h3>Son 1 - ZERBY ONE</h3><audio controls preload="none"><source src="son1.mp3"></audio><button class="like-btn" onclick="liker(this,'son1')">❤️ J'aime - <span>0</span></button></div>
-<div class="card"><h3>Son 2 - ZERBY ONE</h3><audio controls preload="none"><source src="son2.mp3"></audio></div>
-<div class="card"><h3>Son 3 - ZERBY ONE</h3><audio controls preload="none"><source src="son3.mp3"></audio></div>
+<div class="card"><h3>Son 1 - ZERBY ONE</h3><audio controls preload="none"><source src="son1.mp3"></audio><button class="like-btn" onclick="liker(this,'son1')">❤️ J'aime - <span>0</span></button><button class="btn pink" onclick="show('paroles',null)">📝 Voir les paroles</button></div>
+<div class="card"><h3>Son 2 - ZERBY ONE</h3><audio controls preload="none"><source src="son2.mp3"></audio><button class="like-btn" onclick="liker(this,'son2')">❤️ J'aime - <span>0</span></button></div>
+<div class="card"><h3>Son 3 - ZERBY ONE</h3><audio controls preload="none"><source src="son3.mp3"></audio><button class="like-btn" onclick="liker(this,'son3')">❤️ J'aime - <span>0</span></button></div>
 </div>
 
-<div id="clips" class="page"><div class="card"><h3>Clip 1 - ZERBY ONE</h3><video controls preload="none"><source src="YouCut_20260508_191648996.mp4"></video></div><div class="card"><h3>Clip 2</h3><video controls preload="none"><source src="clip2.mp4"></video></div></div>
+<div id="clips" class="page"><div class="card"><h3>Clip 1 - ZERBY ONE</h3><video controls preload="none"><source src="YouCut_20260508_191648996.mp4"></video><button class="like-btn" onclick="liker(this,'clip1')">❤️ J'aime - <span>0</span></button></div><div class="card"><h3>Clip 2</h3><video controls preload="none"><source src="clip2.mp4"></video></div><div class="card"><h3>Clip 3</h3><video controls preload="none"><source src="clip3.mp4"></video></div></div>
 
 <div id="paroles" class="page"><div class="card"><h3>🎵 Son 1 - ZERBY ONE</h3><p class="paroles">Tougan, c'est chez moi
 Musique dans mon sang
 ZERBY ONE est là
 On avance ensemble
 
-[ Envoie-moi tes vraies paroles en vocal ]</p><audio controls preload="none"><source src="son1.mp3"></audio></div></div>
+[ Envoie-moi tes vraies paroles en vocal ]</p><audio controls preload="none"><source src="son1.mp3"></audio></div><div class="card"><h3>🎵 Son 2</h3><p class="paroles">[ Tes paroles du Son 2 ici ]</p><audio controls preload="none"><source src="son2.mp3"></audio></div><div class="card"><h3>🎵 Son 3</h3><p class="paroles">[ Tes paroles du Son 3 ici ]</p><audio controls preload="none"><source src="son3.mp3"></audio></div></div>
 
-<div id="radio" class="page"><div class="card"><h3>📻 RADIO ZERBY ONE</h3><p id="radio-titre">Appuie sur PLAY</p><audio id="radio-audio" controls preload="none"></audio><button class="btn gold" onclick="radioSuivant()">⏭️ Son suivant</button></div></div>
+<div id="radio" class="page"><div class="card"><h3>📻 RADIO ZERBY ONE</h3><p id="radio-titre">Appuie sur PLAY, ça joue tout seul !</p><audio id="radio-audio" controls preload="none"></audio><button class="btn gold" onclick="radioSuivant()">⏭️ Son suivant</button><button class="btn red" onclick="document.getElementById('radio-audio').pause()">⏸️ Pause</button></div></div>
 
-<div id="concerts" class="page"><div class="card"><h3>🎤 Concert à Tougan</h3><p>📅 Date : [ Mets ta date ]<br>📍 Tougan - Place publique<br>🕐 20h00</p><a class="btn green" href="https://wa.me/22665820516?text=Je viens à ton concert !">✅ Je serai là !</a></div></div>
+<div id="concerts" class="page"><div class="card"><h3>🎤 Concert à Tougan</h3><p>📅 Date : [ Mets ta date ]<br>📍 Tougan - Place publique<br>🕐 20h00<br>💰 Gratuit</p><a class="btn green" href="https://wa.me/22665820516?text=Je viens à ton concert à Tougan !">✅ Je serai là !</a></div><div class="card"><h3>🎤 Concert à Ouagadougou</h3><p>📅 Date : [ Mets ta date ]<br>📍 Ouagadougou</p><a class="btn green" href="https://wa.me/22665820516?text=Je viens à ton concert à Ouaga !">✅ Je serai là !</a></div></div>
 
 <div id="vote" class="page"><div class="card"><h3>🏆 Vote ton son préféré</h3><p><b>Son 1</b></p><div class="vote-bar"><div class="vote-fill" id="vote1" style="width:33%">33%</div></div><button class="btn pink" onclick="voter(1)">🗳️ Voter Son 1</button><p><b>Son 2</b></p><div class="vote-bar"><div class="vote-fill" id="vote2" style="width:33%">33%</div></div><button class="btn blue" onclick="voter(2)">🗳️ Voter Son 2</button><p><b>Son 3</b></p><div class="vote-bar"><div class="vote-fill" id="vote3" style="width:33%">33%</div></div><button class="btn purple" onclick="voter(3)">🗳️ Voter Son 3</button><p id="vote-msg" style="text-align:center;font-weight:bold;margin-top:10px"></p></div></div>
 
 <div id="galerie" class="page"><div class="card"><h3>📸 Mes Photos</h3><div class="galerie"><img src="file_000000006a4071f5a3a8e4a8573c85aa.png"><img src="photo2.jpg" onerror="this.style.display='none'"><img src="photo3.jpg" onerror="this.style.display='none'"><img src="photo4.jpg" onerror="this.style.display='none'"></div></div></div>
 
-<div id="quiz" class="page"><div class="card"><h3>🎮 Quiz - Es-tu un vrai fan ?</h3><p id="q-num">Question 1 / 5</p><p id="question" style="font-weight:bold;margin:10px 0"></p><div id="choix"></div><p id="resultat"></p><p id="score" style="font-weight:bold">Score : 0 / 5</p><button id="btn-next" class="btn gold" onclick="suivant()" style="display:none">Suivant ➡️</button><button id="btn-restart" class="btn green" onclick="startQuiz()" style="display:none">🔄 Rejouer</button></div></div>
+<div id="quiz" class="page"><div class="card"><h3>🎮 Quiz - Es-tu un vrai fan ?</h3><p id="q-num">Question 1 / 5</p><p id="question" style="font-weight:bold;margin:10px 0"></p><div id="choix"></div><p id="resultat"></p><p id="score" style="font-weight:bold">Score : 0 / 5</p><button id="btn-next" class="btn gold" onclick="suivant()" style="display:none">Suivant ➡️</button><button id="btn-restart" class="btn green" onclick="startQuiz()" style="display:none">🔄 Rejouer</button></div><div class="card"><h3>🏆 Meilleur Score</h3><p id="best-score">Ton meilleur score : 0 / 5</p></div></div>
 
-<div id="fans" class="page"><div class="card"><h3>❤️ Message pour ZERBY ONE</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer sur WhatsApp</button></div><div class="card"><h3>💬 Commentaires</h3><input id="com-nom" placeholder="Ton nom..."><input id="com-msg" placeholder="Ton commentaire..."><button class="btn gold" onclick="ajouterCommentaire()">💬 Publier</button><div id="liste-com"></div></div></div>
+<div id="fans" class="page"><div class="card"><h3>❤️ Message pour ZERBY ONE</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer sur WhatsApp</button></div><div class="card"><h3>💬 Commentaires des Fans</h3><input id="com-nom" placeholder="Ton nom..."><input id="com-msg" placeholder="Écris ton commentaire..."><button class="btn gold" onclick="ajouterCommentaire()">💬 Publier mon commentaire</button><div id="liste-com"></div></div></div>
 
 <div class="bottom">
 <button class="on" onclick="show('accueil',this)">🏠<br>Accueil</button>
@@ -157,19 +155,12 @@ On avance ensemble
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 function updateOffline(){let bar=document.getElementById('offline-bar');if(!navigator.onLine){bar.classList.add('show');}else{bar.classList.remove('show');}}
 window.addEventListener('online',updateOffline);window.addEventListener('offline',updateOffline);updateOffline();
+window.addEventListener('scroll',()=>{document.getElementById('btn-top').style.display=window.scrollY>300?'block':'none';});
 let deferredPrompt=null;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-box').style.display='block';});
-function installerApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert("Clique sur les 3 points → Ajouter à l'écran d'accueil");}}
+function installerApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert("Clique sur les 3 points en haut → Ajouter à l'écran d'accueil");}}
 function toggleNuit(){document.body.style.background=document.body.style.background=='rgb(255, 215, 0)'?'#111':'#FFD700';}
 function partagerApp(){let t="🔥 Découvre l'appli ZERBY ONE avec STUDIO FL ! Crée ton beat ! 👉 "+location.href;if(navigator.share){navigator.share({title:"ZERBY ONE",text:t,url:location.href});}else{window.open("https://wa.me/?text="+encodeURIComponent(t));}}
-function partagerBeat(){window.open("https://wa.me/22665820516?text="+encodeURIComponent("Salut ZERBY ONE, j'ai créé un beat dans ton Studio ! Écoute mon beat ! BPM "+document.getElementById('bpm').value));}
+function partagerBeat(){window.open("https://wa.me/22665820516?text="+encodeURIComponent("Salut ZERBY ONE, j'ai créé un beat dans ton Studio ! BPM "+document.getElementById('bpm').value));}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
-function liker(btn,key){let likes=JSON.parse(localStorage.getItem('zerby-likes')||'{}');let c=parseInt(btn.querySelector('span').innerText)||0;if(btn.classList.contains('liked')){btn.classList.remove('liked');c--;}else{btn.classList.add('liked');c++;}btn.querySelector('span').innerText=c;}
-// ===== MOTEUR AUDIO FL =====
-let AC=null;function getAC(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC;}
-function getVol(id){let v=document.getElementById(id);return v?parseInt(v.value)/100:0.8;}
-['vol-kick','vol-snare','vol-hihat','vol-mel'].forEach(id=>{let el=document.getElementById(id);if(el)el.addEventListener('input',()=>{document.getElementById(id+'-v').innerText=el.value+'%';});});
-function drumPlay(type){let a=getAC();let t=a.currentTime;
-if(type=='kick'){let o=a.createOscillator();let g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);g.gain.setValueAtTime(getVol('vol-kick'),t);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.start(t);o.stop(t+0.4);}
-if(type=='snare'){let len=a.sampleRate*0.2;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let s=a.createBufferSource();s.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1800;let g=a.createGain();g.gain.setValueAtTime(getVol('vol-snare'),t);g.gain.exponentialRampToValueAtTime(0.001,t+0.2);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);}
-if(type=='hihat'){let len=a.sampleRate*0.08;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let s=a.createBufferSource();s.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=7000;let g=a.createGain();g.gain.setValueAtTime(getVol('vol-hihat'),t);g.gain.exponentialRampToValueAtTime(0.001,t+0.08);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);}
-if(type=='tom'){let o=a.createOscillator();let g=a.createGain();o.connect(g);g.connect(a.
+function liker(btn,key){let likes=JSON.parse(localStorage.getItem('zerby-likes')||'{}');let c=parseInt(btn.querySelector('span').innerText)||0;if(btn.classList.contains('liked')){btn.classList.remove('liked');c--;}else{btn.classList.add('liked');c++;}btn.querySelector('span').innerText=c;localStorage.setItem('zerby-likes',JSON.stringify(likes));}
+let AC=null;function getAC(){if(!AC)AC=new (win
