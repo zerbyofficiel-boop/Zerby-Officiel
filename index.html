@@ -34,6 +34,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 .drum{flex:1;padding:28px 5px;border-radius:50%;border:none;font-weight:bold;font-size:14px;color:#fff}
 .drum:active{transform:scale(0.9)}
 .badge{display:inline-block;background:#FF0000;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold;margin-bottom:6px}
+.paroles{white-space:pre-line;line-height:1.8;text-align:center;font-weight:bold;font-size:15px}
 </style>
 </head>
 <body>
@@ -54,6 +55,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <button class="on" onclick="show('accueil',this)">🏠 Accueil</button>
 <button onclick="show('sons',this)">🎵 Sons</button>
 <button onclick="show('clips',this)">🎬 Clips</button>
+<button onclick="show('paroles',this)">📝 Paroles</button>
 <button onclick="show('keys',this)">🎹 Keys</button>
 <button onclick="show('flute',this)">🪈 Flûte</button>
 <button onclick="show('batterie',this)">🥁 Batterie</button>
@@ -62,12 +64,12 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 </div>
 
 <div id="accueil" class="page on">
-<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Écoute un morceau de mes sons, regarde un morceau de mes clips, joue au Piano, Flûte, Batterie !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
-<div class="card"><span class="badge">🎬 NOUVEAU</span><h3>Regarde mes Clips - Extrait</h3><p>Tu vois une partie de mes vidéos !</p><video controls preload="metadata"><source src="clip1.mp4"></video><button class="btn red" onclick="show('clips',null)">🎬 VOIR TOUS LES CLIPS</button></div>
+<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Écoute un morceau de mes sons, regarde un morceau de mes clips, lis mes paroles, joue au Piano, Flûte, Batterie !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+<div class="card"><span class="badge">🎬 NOUVEAU</span><h3>Regarde mes Clips - Extrait</h3><p>Tu vois une partie de mes vidéos !</p><video controls preload="metadata"><source src="YouCut_20260508_191648996.mp4"></video><button class="btn red" onclick="show('clips',null)">🎬 VOIR TOUS LES CLIPS</button></div>
 <div class="card"><span class="badge">🎵 NOUVEAU</span><h3>Écoute mes Sons - Extrait</h3><p>Tu écoutes une partie de mes sons !</p><audio controls><source src="son1.mp3"></audio><button class="btn gold" onclick="show('sons',null)">🎵 ÉCOUTER TOUS LES SONS</button></div>
+<div class="card"><span class="badge">📝 PAROLES</span><h3>Lis mes Paroles</h3><p>Chante avec moi !</p><button class="btn dark" onclick="show('paroles',null)">📝 VOIR LES PAROLES</button></div>
 </div>
 
-<!-- SONS - EXTRAITS -->
 <div id="sons" class="page">
 <div class="card"><span class="badge">🎵 EXTRAIT - 30 SEC</span><h3>Son 1 - ZERBY ONE</h3><p>Écoute un morceau ! Le son complet bientôt !</p><audio controls><source src="son1.mp3"></audio><a class="btn green" href="https://wa.me/22665820516?text=Salut ZERBY ONE, j'ai écouté l'extrait du Son 1, je veux le complet !">💬 Demander le son complet</a></div>
 <div class="card"><span class="badge">🎵 EXTRAIT - 30 SEC</span><h3>Son 2 - ZERBY ONE</h3><p>Écoute un morceau !</p><audio controls><source src="son2.mp3"></audio></div>
@@ -75,12 +77,24 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <div class="card"><h3>🎵 Tu veux le son complet ?</h3><p>Écris-moi sur WhatsApp, je t'envoie !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
 </div>
 
-<!-- CLIPS - EXTRAITS VIDEO -->
 <div id="clips" class="page">
-<div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 1 - ZERBY ONE</h3><p>Regarde un morceau de mon clip ! 🔥</p><video controls preload="metadata"><source src="clip1.mp4"></video><a class="btn green" href="https://wa.me/22665820516?text=Salut ZERBY ONE, j'ai vu ton Clip 1, je veux voir tout le clip !">💬 Demander le clip complet</a></div>
+<div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 1 - ZERBY ONE</h3><p>Regarde un morceau de mon clip ! 🔥</p><video controls preload="metadata"><source src="YouCut_20260508_191648996.mp4"></video><a class="btn green" href="https://wa.me/22665820516?text=Salut ZERBY ONE, j'ai vu ton Clip 1, je veux voir tout le clip !">💬 Demander le clip complet</a></div>
 <div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 2 - ZERBY ONE</h3><p>Regarde un morceau !</p><video controls preload="metadata"><source src="clip2.mp4"></video></div>
 <div class="card"><span class="badge">🎬 EXTRAIT VIDÉO</span><h3>Clip 3 - ZERBY ONE</h3><p>Regarde un morceau !</p><video controls preload="metadata"><source src="clip3.mp4"></video></div>
 <div class="card"><h3>🎬 Tu veux le clip complet ?</h3><p>Écris-moi sur WhatsApp !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+</div>
+
+<div id="paroles" class="page">
+<div class="card"><span class="badge">📝 PAROLES OFFICIELLES</span><h3>🎵 Son 1 - ZERBY ONE</h3><p class="paroles">Tougan, c'est chez moi
+Musique dans mon sang
+ZERBY ONE est là
+On avance ensemble
+
+[ Mets tes vraies paroles ici,
+envoie-moi tes paroles en vocal
+et je les mets pour toi ]</p><audio controls><source src="son1.mp3"></audio></div>
+<div class="card"><h3>🎵 Son 2 - ZERBY ONE</h3><p class="paroles">[ Mets tes paroles du Son 2 ici ]</p><audio controls><source src="son2.mp3"></audio></div>
+<div class="card"><h3>🎵 Son 3 - ZERBY ONE</h3><p class="paroles">[ Mets tes paroles du Son 3 ici ]</p><audio controls><source src="son3.mp3"></audio></div>
 </div>
 
 <div id="keys" class="page"><div class="card"><h3>🎹 Piano</h3><div style="display:flex;gap:5px;margin-top:10px"><button class="key" onclick="play(261)">DO</button><button class="key" onclick="play(293)">RE</button><button class="key" onclick="play(329)">MI</button><button class="key" onclick="play(349)">FA</button><button class="key" onclick="play(392)">SOL</button><button class="key" onclick="play(440)">LA</button><button class="key" onclick="play(493)">SI</button><button class="key" onclick="play(523)">DO</button></div></div></div>
@@ -118,7 +132,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <button class="on" onclick="show('accueil',this)">🏠<br>Accueil</button>
 <button onclick="show('sons',this)">🎵<br>Sons</button>
 <button onclick="show('clips',this)">🎬<br>Clips</button>
-<button onclick="show('flute',this)">🪈<br>Flûte</button>
+<button onclick="show('paroles',this)">📝<br>Paroles</button>
 <button onclick="show('batterie',this)">🥁<br>Batterie</button>
 <button onclick="show('quiz',this)">🎮<br>Quiz</button>
 </div>
@@ -153,4 +167,4 @@ function suivant(){qi++;if(qi<5)showQ();else{document.getElementById('question')
 startQuiz();
 </script>
 </body>
-                                                    </html>
+</html>
