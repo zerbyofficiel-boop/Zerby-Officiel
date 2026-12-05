@@ -14,16 +14,6 @@ body.nuit .card{background:#222;color:#fff}
 body.nuit .card h3{color:#FFD700}
 body.nuit input,body.nuit textarea{background:#333;color:#fff;border-color:#555}
 body.nuit .top{background:#222;color:#fff}
-/* === OUVERTURE - LOGO + ECRITURE LETTRE PAR LETTRE === */
-#splash{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFD700;text-align:center;padding:20px}
-#splash img{width:150px;height:150px;border-radius:50%;border:5px solid #FFD700;object-fit:cover;animation:logoSort 0.8s ease}
-@keyframes logoSort{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-#splash h1{font-size:30px;margin-top:15px;animation:logoSort 0.8s ease}
-#type-text{font-size:17px;line-height:1.6;margin-top:18px;min-height:55px;font-weight:bold;color:#fff}
-#type-text span{color:#FFD700}
-#cursor{display:inline-block;width:3px;height:20px;background:#FFD700;vertical-align:middle;animation:blink 0.6s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-#splash small{margin-top:15px;color:#aaa;font-size:12px}
 .top{background:#fff;padding:18px 15px;text-align:center;border-radius:0 0 25px 25px;position:relative}
 .top img{width:110px;height:110px;border-radius:50%;border:4px solid #FFD700;object-fit:cover}
 .top h1{font-size:26px;margin-top:8px}.top p{font-size:12px}
@@ -63,14 +53,6 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 </style>
 </head>
 <body>
-
-<!-- ===== OUVERTURE : LOGO + ECRITURE LETTRE PAR LETTRE ===== -->
-<div id="splash" onclick="ouvrirApp()">
-<img src="file_000000006a4071f5a3a8e4a8573c85aa.png" onerror="this.src='https://via.placeholder.com/150'">
-<h1>ZERBY ONE 🎶</h1>
-<p id="type-text"></p>
-<small>👆 Touche pour entrer plus vite</small>
-</div>
 
 <div id="offline-bar" class="offline-bar">📴 Tu es hors-ligne - L'appli marche quand même ! 🔥</div>
 <div id="install-box" class="install" onclick="installerApp()">📲 CLIQUE ICI POUR INSTALLER L'APPLI ZERBY ONE</div>
@@ -184,34 +166,16 @@ en vocal et je les mets ici ]</p><audio controls preload="none"><source src="son
 <button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
 
 <script>
-// ===== OUVERTURE : LETTRE PAR LETTRE =====
-let texteBienvenue = "Bienvenue sur l'application officielle de ZERBY ONE";
-let idxLettre = 0;
-let splashFini = false;
-let typeTimer = null;
-function ecrireLettre(){
-  let zone = document.getElementById('type-text');
-  if(idxLettre <= texteBienvenue.length){
-    zone.innerHTML = texteBienvenue.slice(0, idxLettre) + '<span id="cursor"></span>';
-    idxLettre++;
-    typeTimer = setTimeout(ecrireLettre, 55);
-  } else {
-    setTimeout(ouvrirApp, 800);
-  }
-}
-function ouvrirApp(){
-  if(splashFini) return;
-  splashFini = true;
-  clearTimeout(typeTimer);
-  let s = document.getElementById('splash');
-  s.style.transition = "opacity 0.5s";
-  s.style.opacity = "0";
-  setTimeout(()=>{ s.style.display = "none"; }, 500);
-}
-setTimeout(ecrireLettre, 500);
-// Sécurité : si jamais ça bloque, ça s'ouvre quand même après 5 secondes
-setTimeout(ouvrirApp, 6000);
-
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 function updateOffline(){let bar=document.getElementById('offline-bar');if(!navigator.onLine){bar.classList.add('show');}else{bar.classList.remove('show');}}
-window.addEven
+window.addEventListener('online',updateOffline);window.addEventListener('offline',updateOffline);updateOffline();
+window.addEventListener('scroll',()=>{document.getElementById('btn-top').style.display=window.scrollY>300?'block':'none';});
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-box').style.display='block';});
+function installerApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}else{alert("Sur ton téléphone : Clique sur les 3 points en haut → 'Ajouter à l'écran d'accueil' → Installer.");}}
+function toggleNuit(){document.body.classList.toggle('nuit');}
+function partagerApp(){let txt="🔥 Découvre l'appli officielle de ZERBY ONE ! Sons, Clips, Paroles, Radio, Vote, Jeux ! Même sans internet ! 👉 "+location.href;if(navigator.share){navigator.share({title:"ZERBY ONE",text:txt,url:location.href});}else{window.open("https://wa.me/?text="+encodeURIComponent(txt));}}
+function rechercher(){let q=document.getElementById('recherche').value.toLowerCase();if(!q){document.querySelectorAll('.card').forEach(c=>c.style.display='block');return;}show('accueil',null);document.querySelectorAll('.card').forEach(c=>{let t=(c.getAttribute('data-search')||c.innerText).toLowerCase();c.style.display=t.includes(q)?'block':'none';});}
+function liker(btn,key){let likes=JSON.parse(localStorage.getItem('zerby-likes')||'{}');let count=parseInt(btn.querySelector('span').innerText)||0;if(btn.classList.contains('liked')){btn.classList.remove('liked');count--;likes[key]=(likes[key]||1)-1;}else{btn.classList.add('liked');count++;likes[key]=(likes[key]||0)+1;}btn.querySelector('span').innerText=count;localStorage.setItem('zerby-likes',JSON.stringify(likes));let total=Object.values(likes).reduce((a,b)=>a+b,0);document.getElementById('total-likes').innerText='❤️ '+total;}
+let votes=JSON.parse(localStorage.getItem('zerby-votes')||'{"1":10,"2":8,"3":6}');
+function afficherVotes(){let total=votes[1]+votes[2]+votes[3];[1,2,3].forEach(i=>{let p=Math.round(votes[i]/total*100);let el=document.getE
