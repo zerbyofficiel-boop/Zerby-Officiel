@@ -54,17 +54,6 @@ body.light nav button{background:#fff;color:#111}body.light nav button.active{ba
 </style>
 </head>
 <body>
-<div id="lockScreen">
- <div class="lockbox">
-  <div style="font-size:42px">👑</div>
-  <h2>ZERBY OFFICIEL</h2>
-  <p id="lockText">Entre ton code secret pour ouvrir ton application.</p>
-  <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Code secret (4 à 8 chiffres)">
-  <button class="gold btn" id="pinAction" onclick="unlock()">Continuer</button>
-  <p class="small">Au premier démarrage, choisis un code secret de 4 à 8 chiffres.</p>
- </div>
-</div>
-
 <header>
  <img class="logo" src="assets/portrait.jpg" alt="Photo de ZERBY OFFICIEL" onerror="this.style.display='none'">
  <h1>ZERBY OFFICIEL 🎤</h1>
@@ -182,15 +171,7 @@ function updateOffline(){ $("offlineNotice").classList.toggle("show",!navigator.
 window.addEventListener("online",updateOffline);window.addEventListener("offline",updateOffline);updateOffline();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 
-// Verrouillage local : code initial choisi au premier lancement.
-function pinHash(pin){let h=2166136261;for(let i=0;i<pin.length;i++){h^=pin.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
-let pendingPin=false;
-function initLock(){const saved=localStorage.getItem("zerby-pin");if(saved){$("lockText").textContent="Entre ton code secret pour ouvrir l'application.";$("pinAction").textContent="Déverrouiller";}else{$("lockText").textContent="Crée ton code secret de 4 à 8 chiffres.";$("pinAction").textContent="Créer mon code";pendingPin=true;}}
-function unlock(){const pin=$("pinInput").value;if(!/^\d{4,8}$/.test(pin)){toast("Le code doit contenir 4 à 8 chiffres.");return;}const saved=localStorage.getItem("zerby-pin");if(!saved){localStorage.setItem("zerby-pin",pinHash(pin));$("lockScreen").classList.add("hidden");toast("Code secret créé sur cet appareil.");}else if(pinHash(pin)===saved){$("lockScreen").classList.add("hidden");$("pinInput").value="";}else toast("Code incorrect. Réessaie.");}
-function lockApp(){$("lockScreen").classList.remove("hidden");$("pinInput").value="";initLock();$("pinInput").focus();}
-function changePin(){const old=prompt("Entre ton code actuel :");if(old===null)return;if(pinHash(old)!==localStorage.getItem("zerby-pin")){toast("Code actuel incorrect.");return;}const next=prompt("Choisis un nouveau code de 4 à 8 chiffres :");if(next===null)return;if(!/^\d{4,8}$/.test(next)){toast("Code invalide.");return;}localStorage.setItem("zerby-pin",pinHash(next));toast("Nouveau code enregistré.");}
-initLock();$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
-
+// Aucun code secret : ouverture directe de l’application.
 // Paroles et notes sauvegardées localement
 function readList(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch(e){return [];}}
 function saveLyrics(){const title=$("lyricTitle").value.trim(),text=$("lyricText").value.trim();if(!title||!text){toast("Ajoute un titre et les paroles.");return;}const items=readList("zerby-lyrics");items.unshift({title,text,date:new Date().toLocaleDateString("fr-FR")});localStorage.setItem("zerby-lyrics",JSON.stringify(items));$("lyricTitle").value="";$("lyricText").value="";renderLyrics();toast("Paroles enregistrées.");}
@@ -202,4 +183,20 @@ renderLyrics();renderNotes();
 
 // Documents et photos : stockage navigateur, capacité limitée selon le téléphone.
 function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
-$("photoPicker").addEventListener("change",async e=>{const files=Array.from(e.target.files||[]);const photos=readList("zerby-photos");for(const f of files){if(f.size>2*1024*1024){toast("Photo ignorée : maximum 2 Mo par image.");continue;}try{photos.push({name:f.name,data:await fileToDataURL(f)});}catch(err){}}localStorage.setItem("zerby-photos",JSON.st
+$("photoPicker").addEventListener("change",async e=>{const files=Array.from(e.target.files||[]);const photos=readList("zerby-photos");for(const f of files){if(f.size>2*1024*1024){toast("Photo ignorée : maximum 2 Mo par image.");continue;}try{photos.push({name:f.name,data:await fileToDataURL(f)});}catch(err){}}localStorage.setItem("zerby-photos",JSON.stringify(photos));renderPhotos();e.target.value="";});
+function renderPhotos(){$("photoGrid").innerHTML="";readList("zerby-photos").forEach((p,i)=>{const wrap=document.createElement("div");const img=document.createElement("img");img.src=p.data;img.alt=p.name;const del=document.createElement("button");del.className="red";del.textContent="Supprimer";del.onclick=()=>deleteItem("zerby-photos",i,renderPhotos);wrap.append(img,del);$("photoGrid").append(wrap);});}
+renderPhotos();
+$("docPicker").addEventListener("change",async e=>{const docs=readList("zerby-docs");for(const f of Array.from(e.target.files||[])){if(f.size>1.5*1024*1024){toast("Document ignoré : maximum 1,5 Mo.");continue;}try{docs.push({name:f.name,type:f.type,data:await fileToDataURL(f)});}catch(err){}}localStorage.setItem("zerby-docs",JSON.stringify(docs));renderDocs();e.target.value="";});
+function renderDocs(){$("docList").innerHTML="";readList("zerby-docs").forEach((d,i)=>{const row=document.createElement("div");row.className="comment";const a=document.createElement("a");a.href=d.data;a.download=d.name;a.textContent="📄 "+d.name;a.style.color="#e8bd35";const del=document.createElement("button");del.className="red";del.textContent="Supprimer";del.onclick=()=>deleteItem("zerby-docs",i,renderDocs);row.append(a,del);$("docList").append(row);});}
+renderDocs();
+
+// Playlist radio
+const tracks=["assets/son1.mp3","assets/son2.mp3","assets/son3.mp3"];let trackIndex=0;
+function loadTrack(){const player=$("radioPlayer");player.src=tracks[trackIndex];$("radioTitle").textContent="Lecture : "+tracks[trackIndex].split("/").pop();player.play().catch(()=>toast("Appuie sur lecture pour démarrer le son."));}
+function radioNext(){trackIndex=(trackIndex+1)%tracks.length;loadTrack();}
+function radioPrev(){trackIndex=(trackIndex-1+tracks.length)%tracks.length;loadTrack();}
+$("radioPlayer").addEventListener("ended",radioNext);
+
+// Web Audio instruments
+let audioCtx=null;
+function getAudio(){const C=window.AudioContext||window.webkitAudioContext;if(!C){toast("Audio non pris en charge sur ce na
