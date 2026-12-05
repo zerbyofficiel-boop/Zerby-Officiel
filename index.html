@@ -23,7 +23,7 @@ body{background:#FFD700;color:#000;padding-bottom:90px}
 .card h3{color:#000;margin-bottom:6px}
 .card p{font-size:14px;line-height:1.5}
 .btn{display:block;text-align:center;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer}
-.gold{background:#000;color:#FFD700}.green{background:#25D366;color:#fff}.dark{background:#eee;color:#000}.red{background:#FF0000;color:#fff}
+.gold{background:#000;color:#FFD700}.green{background:#25D366;color:#fff}.dark{background:#eee;color:#000}.red{background:#FF0000;color:#fff}.orange{background:#FF6600;color:#fff}.blue{background:#007BFF;color:#fff}
 audio,video{width:100%;border-radius:10px;margin-top:10px}
 input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000;margin-top:10px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex}
@@ -31,8 +31,9 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 .bottom button.on{color:#FFD700;font-weight:bold}
 .key{flex:1;padding:25px 0;background:#FFD700;color:#000;border-radius:8px;font-weight:bold;border:none}
 .flute{flex:1;padding:35px 0;background:#fff;color:#000;border:3px solid #FFD700;border-radius:50px 50px 10px 10px;font-weight:bold;font-size:16px}
-.drum{flex:1;padding:28px 5px;border-radius:50%;border:none;font-weight:bold;font-size:14px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,0.3)}
-.drum:active{transform:translateY(3px);box-shadow:none}
+.drum{flex:1;padding:28px 5px;border-radius:50%;border:none;font-weight:bold;font-size:14px;color:#fff}
+.drum:active{transform:scale(0.9)}
+.recu{background:#fff;border:2px dashed #000;padding:15px;border-radius:10px;margin-top:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -52,6 +53,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <div class="menu">
 <button class="on" onclick="show('accueil',this)">🏠 Accueil</button>
 <button onclick="show('sons',this)">🎵 Sons</button>
+<button onclick="show('boutique',this)">💰 Boutique</button>
 <button onclick="show('clips',this)">🎬 Clips</button>
 <button onclick="show('keys',this)">🎹 Keys</button>
 <button onclick="show('flute',this)">🪈 Flûte</button>
@@ -61,27 +63,56 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 </div>
 
 <div id="accueil" class="page on">
-<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Piano, Flûte, Batterie, Quiz, tout est là !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
-<div class="card"><h3>📢 ANNONCE</h3><p>🎤 Nouveau son bientôt ! Reste branché 🔥</p></div>
-<div class="card"><h3>🎵 Écoute</h3><audio controls><source src="beat.mp3"></audio></div>
+<div class="card"><h3>🔥 Bienvenue !</h3><p>Bienvenue dans mon appli ! Piano, Flûte, Batterie, Quiz, Boutique, tout est là !</p><a class="btn green" href="https://wa.me/22665820516">💬 WhatsApp 65 82 05 16</a></div>
+<div class="card" style="border:3px solid #FF6600"><h3>💰 ACHETE MES SONS</h3><p>Son 1 : <b>500 FCFA</b> seulement !<br>Tu paies, tu cliques J'AI PAYÉ, le reçu sort !</p><button class="btn orange" onclick="show('boutique',null)">💰 ALLER À LA BOUTIQUE</button></div>
+<div class="card"><h3>🎵 Écoute Gratuit</h3><audio controls><source src="beat.mp3"></audio></div>
 </div>
 
-<div id="sons" class="page"><div class="card"><h3>🎵 Son 1</h3><audio controls><source src="beat.mp3"></audio></div><div class="card"><h3>🎵 Son 2 - Bientôt</h3><audio controls></audio></div></div>
+<div id="boutique" class="page">
+<div class="card" style="border:3px solid #FF6600"><h3>💰 Boutique ZERBY ONE</h3><p>Tu paies, tu cliques, le reçu sort automatique ! 🇧🇫</p></div>
+<div class="card"><h3>🎵 Son 1 - ZERBY ONE</h3>
+<p style="font-size:24px;font-weight:bold;text-align:center;margin:10px 0;color:#FF6600">500 FCFA</p>
+<p><b>ÉTAPE 1 : Mets ton nom</b></p>
+<input id="nom-acheteur" placeholder="Ton nom... Ex: Moussa">
+<input id="tel-acheteur" placeholder="Ton numéro... Ex: 70 00 00 00">
+<p style="margin-top:10px"><b>ÉTAPE 2 : Paie</b><br>Orange Money / Moov Money au :<br><b style="font-size:20px">📱 65 82 05 16</b><br>Nom : ZERBY ONE</p>
+<p style="margin-top:10px"><b>ÉTAPE 3 : Clique</b></p>
+<button class="btn orange" onclick="payer('Orange Money')">🟠 J'AI PAYÉ AVEC ORANGE MONEY</button>
+<button class="btn blue" onclick="payer('Moov Money')">🔵 J'AI PAYÉ AVEC MOOV MONEY</button>
+
+<div id="recu-box" style="display:none" class="recu">
+<h3>🧾 REÇU - ZERBY ONE</h3>
+<p>---------------------------</p>
+<p id="recu-num">N° Reçu : </p>
+<p id="recu-date">Date : </p>
+<p id="recu-nom">Nom : </p>
+<p id="recu-tel">Téléphone : </p>
+<p id="recu-methode">Paiement : </p>
+<p>Produit : Son 1 - ZERBY ONE</p>
+<p><b>Montant : 500 FCFA</b></p>
+<p>Statut : ✅ PAYÉ</p>
+<p>---------------------------</p>
+<p>Merci pour ton soutien ! ❤️<br>Tougan - Burkina Faso 🇧🇫</p>
+<button class="btn green" onclick="envoyerRecuWhatsApp()">📤 ENVOYER CE REÇU SUR WHATSAPP</button>
+</div>
+</div>
+<div class="card"><h3>❓ Comment ça marche ?</h3><p>1. Tu mets ton nom<br>2. Tu paies 500F au <b>65 82 05 16</b><br>3. Tu cliques sur J'AI PAYÉ<br>4. Le reçu sort tout seul<br>5. Tu envoies le reçu sur WhatsApp<br>6. ZERBY ONE t'envoie le son complet !</p></div>
+</div>
+
+<div id="sons" class="page"><div class="card"><h3>🎵 Son 1 - Extrait Gratuit</h3><audio controls><source src="beat.mp3"></audio><button class="btn orange" onclick="show('boutique',null)">💰 Acheter - 500F + Reçu auto</button></div></div>
 <div id="clips" class="page"><div class="card"><h3>🎬 Mon Clip</h3><video controls><source src="clip.mp4"></video></div></div>
 <div id="keys" class="page"><div class="card"><h3>🎹 Piano</h3><div style="display:flex;gap:5px;margin-top:10px"><button class="key" onclick="play(261)">DO</button><button class="key" onclick="play(293)">RE</button><button class="key" onclick="play(329)">MI</button><button class="key" onclick="play(349)">FA</button><button class="key" onclick="play(392)">SOL</button><button class="key" onclick="play(440)">LA</button><button class="key" onclick="play(493)">SI</button><button class="key" onclick="play(523)">DO</button></div></div></div>
 
-<!-- FLÛTE -->
 <div id="flute" class="page">
-<div class="card"><h3>🪈 Flûte de ZERBY ONE</h3><p>Appuie comme si tu souffles dans la flûte ! 🎶<br>Son de flûte traditionnelle du Burkina 🇧🇫</p>
+<div class="card"><h3>🪈 Flûte</h3><p>Appuie comme si tu souffles ! 🎶</p>
 <div style="display:flex;gap:6px;margin-top:12px"><button class="flute" onclick="flutePlay(261)">DO</button><button class="flute" onclick="flutePlay(293)">RE</button><button class="flute" onclick="flutePlay(329)">MI</button><button class="flute" onclick="flutePlay(349)">FA</button></div>
 <div style="display:flex;gap:6px;margin-top:8px"><button class="flute" onclick="flutePlay(392)">SOL</button><button class="flute" onclick="flutePlay(440)">LA</button><button class="flute" onclick="flutePlay(493)">SI</button><button class="flute" style="background:#FFD700" onclick="flutePlay(523)">DO+</button></div>
 <button class="btn gold" onclick="melodie()">▶️ Jouer une mélodie auto 🎶</button>
 </div>
 </div>
 
-<!-- NOUVEAU : BATTERIE INSTRUMENT -->
 <div id="batterie" class="page">
-<div class="card"><h3>🥁 Batterie de ZERBY ONE</h3><p>Appuie sur les tambours ! Fais ton propre beat ! 🔥<br>Tu peux jouer Batterie + Flûte + Piano en même temps !</p>
+<div class="card"><h3>🥁 Batterie</h3><p>Appuie sur les tambours ! 🔥</p>
 <div style="display:flex;gap:10px;margin-top:15px">
 <button class="drum" style="background:#FF0000" onclick="drum('kick')">🥁<br>GROS<br>BOUM</button>
 <button class="drum" style="background:#FFD700;color:#000" onclick="drum('snare')">🥁<br>CAISSE<br>PAH !</button>
@@ -92,20 +123,18 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <button class="drum" style="background:#FF6600" onclick="drum('crash')">💥<br>CRASH<br>BOOM !</button>
 <button class="drum" style="background:#9900FF" onclick="drum('clap')">👏<br>CLAP<br>CLAP !</button>
 </div>
-<p style="text-align:center;margin-top:12px">🎵 Rythme facile : BOUM - PAH - BOUM - PAH</p>
 <button class="btn gold" onclick="rythmeAuto()">▶️ Jouer un rythme auto 🥁</button>
-<button class="btn red" onclick="stopRythme()">⏹️ Arrêter le rythme</button>
+<button class="btn red" onclick="stopRythme()">⏹️ Arrêter</button>
 <p id="drum-msg" style="text-align:center;font-weight:bold;margin-top:10px"></p>
 </div>
-<div class="card"><h3>🎵 Batterie + Beat</h3><p>Joue la batterie avec ton beat !</p><audio controls loop><source src="beat.mp3"></audio></div>
 </div>
 
 <div id="quiz" class="page"><div class="card"><h3>🎮 Quiz</h3><p id="q-num">Question 1 / 5</p><p id="question" style="font-weight:bold;margin:10px 0"></p><div id="choix"></div><p id="resultat"></p><p id="score" style="font-weight:bold">Score : 0 / 5</p><button id="btn-next" class="btn gold" onclick="suivant()" style="display:none">Suivant ➡️</button><button id="btn-restart" class="btn green" onclick="startQuiz()" style="display:none">🔄 Rejouer</button></div></div>
-<div id="fans" class="page"><div class="card"><h3>❤️ Message</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer</button></div><div class="card"><h3>⭐ Top Fans</h3><p>🏆 Fan N°1 : Celui qui a 5/5 au Quiz !<br>❤️ Merci à toute la famille de Tougan !</p></div></div>
+<div id="fans" class="page"><div class="card"><h3>❤️ Message</h3><input id="fan-nom" placeholder="Ton nom..."><textarea id="fan-msg" placeholder="Ton message..."></textarea><button class="btn green" onclick="sendFan()">📤 Envoyer</button></div></div>
 
 <div class="bottom">
 <button class="on" onclick="show('accueil',this)">🏠<br>Accueil</button>
-<button onclick="show('sons',this)">🎵<br>Sons</button>
+<button onclick="show('boutique',this)">💰<br>Boutique</button>
 <button onclick="show('flute',this)">🪈<br>Flûte</button>
 <button onclick="show('batterie',this)">🥁<br>Batterie</button>
 <button onclick="show('quiz',this)">🎮<br>Quiz</button>
@@ -115,17 +144,15 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
 <script>
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');}
 function play(f){let a=new AudioContext();let o=a.createOscillator();let g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.type='sine';g.gain.value=0.5;o.start();o.stop(a.currentTime+0.6);}
-// FLÛTE
 function flutePlay(f){let a=new AudioContext();let o=a.createOscillator();let o2=a.createOscillator();let g=a.createGain();let g2=a.createGain();o.connect(g);o2.connect(g2);g.connect(a.destination);g2.connect(a.destination);o.frequency.value=f;o2.frequency.value=f*2;o.type='sine';o2.type='triangle';g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(0.6,a.currentTime+0.08);g.gain.linearRampToValueAtTime(0,a.currentTime+1.0);g2.gain.setValueAtTime(0,a.currentTime);g2.gain.linearRampToValueAtTime(0.15,a.currentTime+0.08);g2.gain.linearRampToValueAtTime(0,a.currentTime+1.0);o.start();o2.start();o.stop(a.currentTime+1.0);o2.stop(a.currentTime+1.0);}
 function melodie(){let notes=[261,329,392,523,392,329,261];let i=0;let t=setInterval(()=>{flutePlay(notes[i]);i++;if(i>=notes.length)clearInterval(t);},400);}
-// BATTERIE - vrais sons de batterie
 let audioCtx;
 function getCtx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=='suspended')audioCtx.resume();return audioCtx;}
 function drum(type){
 let a=getCtx();let t=a.currentTime;
 document.getElementById('drum-msg').innerText='🥁 '+type.toUpperCase()+' !';
 if(type=='kick'){let o=a.createOscillator();let g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.start(t);o.stop(t+0.4);}
-if(type=='snare'){let len=a.sampleRate*0.2;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let src=a.createBufferSource();src.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1800;let g=a.createGain();g.gain.setValueAtTime(0.7,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.2);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);let o=a.createOscillator();let g2=a.createGain();o.connect(g2);g2.connect(a.destination);o.frequency.value=180;g2.gain.setValueAtTime(0.5,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.1);o.start(t);o.stop(t+0.1);}
+if(type=='snare'){let len=a.sampleRate*0.2;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let src=a.createBufferSource();src.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1800;let g=a.createGain();g.gain.setValueAtTime(0.7,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.2);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);}
 if(type=='hihat'){let len=a.sampleRate*0.08;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;let src=a.createBufferSource();src.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=7000;let g=a.createGain();g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.08);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);}
 if(type=='tom'){let o=a.createOscillator();let g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(80,t+0.25);g.gain.setValueAtTime(0.8,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.3);}
 if(type=='crash'){let len=a.sampleRate*0.8;let buf=a.createBuffer(1,len,a.sampleRate);let d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);let src=a.createBufferSource();src.buffer=buf;let f=a.createBiquadFilter();f.type='highpass';f.frequency.value=5000;let g=a.createGain();g.gain.setValueAtTime(0.6,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.8);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);}
@@ -134,6 +161,26 @@ if(type=='clap'){for(let k=0;k<3;k++){let tt=t+k*0.03;let len=a.sampleRate*0.05;
 let rythmeTimer=null;
 function rythmeAuto(){stopRythme();let i=0;document.getElementById('drum-msg').innerText='🔥 Rythme en cours...';rythmeTimer=setInterval(()=>{let p=i%4;if(p==0||p==2)drum('kick');if(p==1||p==3)drum('snare');drum('hihat');i++;},300);}
 function stopRythme(){if(rythmeTimer){clearInterval(rythmeTimer);rythmeTimer=null;document.getElementById('drum-msg').innerText='⏹️ Rythme arrêté';}}
+let recuData={};
+function payer(methode){
+let nom=document.getElementById('nom-acheteur').value||'Sans nom';
+let tel=document.getElementById('tel-acheteur').value||'Non donné';
+let num='ZERBY-'+Math.floor(1000+Math.random()*9000);
+let date=new Date().toLocaleString('fr-FR');
+recuData={num:num,date:date,nom:nom,tel:tel,methode:methode};
+document.getElementById('recu-num').innerText='N° Reçu : '+num;
+document.getElementById('recu-date').innerText='Date : '+date;
+document.getElementById('recu-nom').innerText='Nom : '+nom;
+document.getElementById('recu-tel').innerText='Téléphone : '+tel;
+document.getElementById('recu-methode').innerText='Paiement : '+methode;
+document.getElementById('recu-box').style.display='block';
+document.getElementById('recu-box').scrollIntoView({behavior:'smooth'});
+alert('✅ Reçu créé ! Descends pour voir ton reçu !');
+}
+function envoyerRecuWhatsApp(){
+let msg='🧾 REÇU - ZERBY ONE\n------------------------\nN° Reçu : '+recuData.num+'\nDate : '+recuData.date+'\nNom : '+recuData.nom+'\nTéléphone : '+recuData.tel+'\nPaiement : '+recuData.methode+'\nProduit : Son 1 - ZERBY ONE\nMontant : 500 FCFA\nStatut : PAYÉ ✅\n------------------------\nSalut ZERBY ONE, j\'ai payé ! Envoie-moi le son complet svp 🙏';
+window.open('https://wa.me/22665820516?text='+encodeURIComponent(msg));
+}
 function sendFan(){let n=document.getElementById('fan-nom').value;let m=document.getElementById('fan-msg').value;if(!m){alert('Écris ton message');return;}window.open('https://wa.me/22665820516?text='+encodeURIComponent('Salut ZERBY ONE, je suis '+n+' : '+m));}
 let quiz=[{q:"ZERBY ONE vient de quelle ville ?",r:["Tougan","Ouagadougou","Bobo"],b:0},{q:"De quel pays ?",r:["Mali","Burkina Faso","Côte d'Ivoire"],b:1},{q:"Nom d'artiste ?",r:["ZERBY TWO","ZERBY ONE","ZEBRA"],b:1},{q:"Numéro WhatsApp ?",r:["65 82 05 16","70 00 00 00","60 00 00 00"],b:0},{q:"Couleurs de l'appli ?",r:["Rouge Bleu","Noir et Or","Vert Blanc"],b:1}];
 let qi=0,sc=0;
@@ -144,4 +191,4 @@ function suivant(){qi++;if(qi<5)showQ();else{document.getElementById('question')
 startQuiz();
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                                  </html>
